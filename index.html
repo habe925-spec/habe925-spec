@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HB AGENCY</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e10;
+    --bg2: #18181c;
+    --bg3: #242428;
+    --accent: #e8c97a;
+    --accent2: #c45f3a;
+    --text: #f0ede6;
+    --muted: #888880;
+    --border: rgba(255,255,255,0.08);
+    --radius: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(14,14,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 140px 2rem 80px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* VIDEO */
+  .video-wrapper {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+  }
+
+  .video-wrapper video {
+    width: 100%;
+    display: block;
+    max-height: 600px;
+    object-fit: cover;
+  }
+
+  .video-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    pointer-events: none;
+  }
+
+  .video-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #0e0e10;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+
+  .video-title-overlay {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #fff;
+  }
+
+  /* PODCAST */
+  .podcast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .podcast-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .podcast-card:hover {
+    border-color: rgba(232,201,122,0.3);
+    transform: translateY(-2px);
+  }
+
+  .podcast-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .podcast-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+
+  .podcast-thumb.ep1 { background: linear-gradient(135deg, #2a1a4e, #5a3a9e); }
+  .podcast-thumb.ep2 { background: linear-gradient(135deg, #1a3a2e, #2d7a5e); }
+
+  .podcast-info h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  .podcast-info p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .podcast-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .audio-player {
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+
+  .audio-player audio {
+    width: 100%;
+    height: 40px;
+    outline: none;
+  }
+
+  audio::-webkit-media-controls-panel { background: var(--bg3); }
+
+  .podcast-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+
+  .podcast-duration {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .podcast-badge {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: rgba(232,201,122,0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* CAROUSEL */
+  .carousel-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg2);
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    position: relative;
+  }
+
+  .slide-placeholder {
+    width: 100%;
+    height: 480px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-placeholder img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .slide-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    z-index: 1;
+  }
+
+  .slide-caption-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .slide-caption-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.25rem;
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(14,14,16,0.8);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    backdrop-filter: blur(8px);
+  }
+
+  .carousel-btn:hover {
+    background: rgba(232,201,122,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .carousel-prev { left: 1rem; }
+  .carousel-next { right: 1rem; }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 1.25rem;
+  }
+
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .carousel-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.3);
+  }
+
+  .carousel-counter {
+    text-align: right;
+    padding: 0 1.5rem 1rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* INFOGRAFIA ANTIGA (estadístiques / cronologia / donut) */
+  .infographic-wrapper {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .infographic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .infographic-subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .infographic-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tab-btn:hover { border-color: rgba(232,201,122,0.4); color: var(--text); }
+  .tab-btn.active { background: var(--accent); color: #0e0e10; border-color: var(--accent); }
+
+  .infographic-panel { display: none; }
+  .infographic-panel.active { display: block; }
+
+  .bar-chart { display: flex; flex-direction: column; gap: 1rem; }
+  .bar-row { display: grid; grid-template-columns: 140px 1fr 50px; align-items: center; gap: 1rem; }
+  .bar-label { font-size: 0.85rem; color: var(--muted); text-align: right; }
+  .bar-track { height: 10px; background: var(--bg3); border-radius: 100px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 100px; width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .bar-value { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item { position: relative; padding: 0 0 2.5rem 1.5rem; cursor: pointer; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot { position: absolute; left: -2rem; top: 4px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); background: var(--bg2); transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+  .timeline-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); transition: background 0.2s; }
+  .timeline-item.active .timeline-dot { border-color: var(--accent); }
+  .timeline-item.active .timeline-dot::after { background: var(--accent); }
+  .timeline-year { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.25rem; }
+  .timeline-heading { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .timeline-body { font-size: 0.875rem; color: var(--muted); max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .timeline-item.active .timeline-body { max-height: 200px; }
+
+  .donut-section { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 600px) { .donut-section { grid-template-columns: 1fr; } }
+  .donut-wrap { position: relative; width: 200px; margin: 0 auto; }
+  .donut-wrap svg { transform: rotate(-90deg); }
+  .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut-center-val { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; }
+  .donut-center-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .donut-legend { display: flex; flex-direction: column; gap: 1rem; }
+  .legend-item { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
+  .legend-item:hover { opacity: 0.8; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+  .legend-name { font-size: 0.875rem; flex: 1; }
+  .legend-pct { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+
+  /* INFOGRAFIA NOVA (serveis / procés / xifres / valors) */
+  .inf-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+  }
+
+  .inf-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .inf-tab {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  .inf-tab:hover { border-color: rgba(232,201,122,0.4); color: var(--text); }
+  .inf-tab.active { background: var(--accent); color: #0e0e10; border-color: var(--accent); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .service-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { border-color: rgba(232,201,122,0.3); transform: translateY(-3px); }
+  .service-card:hover::before, .service-card.open::before { transform: scaleX(1); }
+  .service-card.open { border-color: rgba(232,201,122,0.4); }
+
+  .s-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .s-name { font-size: 15px; font-weight: 500; margin-bottom: 0.4rem; color: var(--text); }
+  .s-short { font-size: 12px; color: var(--muted); margin-bottom: 0.75rem; }
+  .s-detail { font-size: 12px; color: #aaa; line-height: 1.6; max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .service-card.open .s-detail { max-height: 150px; }
+  .s-arrow { font-size: 11px; color: var(--accent); font-weight: 500; margin-top: 0.5rem; }
+
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: grid; grid-template-columns: 48px 1fr; gap: 1rem; cursor: pointer; position: relative; }
+  .step-left { display: flex; flex-direction: column; align-items: center; }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: var(--muted); background: var(--bg2); transition: all 0.25s; flex-shrink: 0; z-index: 1; }
+  .step-line { width: 1px; flex: 1; min-height: 20px; background: var(--border); margin: 4px 0; }
+  .step:last-child .step-line { display: none; }
+  .step-body { padding-bottom: 1.75rem; }
+  .step-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; padding-top: 8px; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .step.active .step-num { background: var(--accent); border-color: var(--accent); color: #0e0e10; }
+  .step.active .step-line { background: rgba(232,201,122,0.3); }
+  .step.active .step-desc { max-height: 100px; }
+
+  .stats-header { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .stat-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1rem; text-align: center; }
+  .stat-val { font-size: 26px; font-weight: 500; color: var(--accent); display: block; }
+  .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+  .chart-area { position: relative; width: 100%; height: 220px; margin-top: 1rem; }
+
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .value-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: border-color 0.2s; }
+  .value-card:hover { border-color: rgba(232,201,122,0.3); }
+  .value-bar-wrap { height: 4px; background: var(--bg); border-radius: 2px; margin: 1rem 0 0.75rem; overflow: hidden; }
+  .value-bar { height: 100%; border-radius: 2px; width: 0; transition: width 1.4s cubic-bezier(0.4,0,0.2,1); }
+  .value-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+  .value-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .value-pct { font-size: 11px; color: var(--accent); font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .bar-row { grid-template-columns: 80px 1fr 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HB AGENCY</div>
+  <ul class="nav-links">
+    <li><a href="#video">Vídeo</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#infografia">Infografia</a></li>
+    <li><a href="#mapa">Mapa</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Contingut Multimèdia</p>
+  <h1>HB Agency: La teva porta cap a <br><em>l'extraordinari.</em></h1>
+  <p>Experts en rutes exclusives i experiències autèntiques al desert del Sàhara</p>
+</div>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<!-- ======================== -->
+<!-- 01. VÍDEO               -->
+<!-- ======================== -->
+<section id="video">
+  <div class="section-label">01 — Vídeo</div>
+  <h2 class="section-title">El contingut<br>en moviment</h2>
+  <p class="section-desc">El vídeo principal del projecte. Reprodueix, pausa i explora cada detall.</p>
+
+  <div class="video-wrapper">
+    <video controls preload="metadata">
+      <source src="video.webm" type="video/webm">
+      El teu navegador no suporta la reproducció de vídeo.
+    </video>
+    <div class="video-overlay">
+      <div class="video-tag">En exclusiva</div>
+      <div class="video-title-overlay">Vídeo principal del projecte</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<!-- ======================== -->
+<!-- 02. PODCAST             -->
+<!-- ======================== -->
+<section id="podcast">
+  <div class="section-label">02 — Podcast</div>
+  <h2 class="section-title">Escolta la<br>conversa</h2>
+  <p class="section-desc">Episodi disponible per escoltar directament des del navegador.</p>
+
+  <div class="podcast-grid">
+    <div class="podcast-card">
+      <div class="podcast-header">
+        <div class="podcast-thumb ep1">🎙️</div>
+        <div class="podcast-info">
+          <h3>Episodi 1 — Introducció</h3>
+          <p>Temporada 1 · Capítol 1</p>
+        </div>
+      </div>
+      <p class="podcast-desc">En aquest episodi explorem els orígens del projecte, els seus objectius principals i per què és important per al nostre context actual.</p>
+      <div class="audio-player">
+        <audio controls>
+          <source src="podcast1.mp3" type="audio/mpeg">
+          El teu navegador no suporta àudio.
+        </audio>
+      </div>
+      <div class="podcast-meta">
+        <span></span>
+        <span class="podcast-badge">Nou</span>
+      </div>
+    </div>
+
+   
+</section>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<!-- ======================== -->
+<!-- 03. GALERIA             -->
+<!-- ======================== -->
+<section id="galeria">
+  <div class="section-label">03 — Galeria</div>
+  <h2 class="section-title">Imatges que<br>expliquen</h2>
+  <p class="section-desc">Navega per la col·lecció visual del projecte. Utilitza les fletxes o els punts per canviar de diapositiva.</p>
+
+  <div class="carousel-container">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder">
+          <img src="imatge1.png" alt="Les daurades dunes del Sàhara">
+          <div class="slide-caption">
+            <div class="slide-caption-text">Primera diapositiva</div>
+            <div class="slide-caption-sub">Les daurades dunes del Sàhara</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder">
+          <img src="imatge2.png" alt="La vida al desert">
+          <div class="slide-caption">
+            <div class="slide-caption-text">Segona diapositiva</div>
+            <div class="slide-caption-sub">La vida al desert</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder">
+          <img src="imatge3.png" alt="Les 1001 nits del Sàhara">
+          <div class="slide-caption">
+            <div class="slide-caption-text">Tercera diapositiva</div>
+            <div class="slide-caption-sub">Les 1001 nits del Sàhara</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder">
+          <img src="imatge4.png" alt="Viu com un autèntic nòmada del desert">
+          <div class="slide-caption">
+            <div class="slide-caption-text">Quarta diapositiva</div>
+            <div class="slide-caption-sub">Viu com un autèntic nòmada del desert</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-placeholder">
+          <img src="imatge5.png" alt="Coneix noves persones amb aquesta experiència">
+          <div class="slide-caption">
+            <div class="slide-caption-text">Cinquena diapositiva</div>
+            <div class="slide-caption-sub">Coneix noves persones amb aquesta experiència</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-btn carousel-prev" id="prevBtn" aria-label="Anterior">&#8592;</button>
+    <button class="carousel-btn carousel-next" id="nextBtn" aria-label="Següent">&#8594;</button>
+  </div>
+
+  <div class="carousel-dots" id="carouselDots"></div>
+  <div class="carousel-counter" id="carouselCounter">1 / 5</div>
+</section>
+
+<div class="divider" style="max-width:1100px; margin: 0 auto;"></div>
+
+<!-- ======================== -->
+<!-- 04. INFOGRAFIA          -->
+<!-- ======================== -->
+<section id="infografia">
+  <div class="section-label">04 — Infografia</div>
+  <h2 class="section-title">Les dades<br>en perspectiva</h2>
+  <p class="section-desc">Explora els serveis, el funcionament, les xifres i els valors d'HB Agency. Fes clic per navegar.</p>
+
+  <!-- INFOGRAFIA NOVA: serveis / procés / xifres / valors -->
+  <div class="inf-wrap" style="margin-bottom: 2rem;">
+    <div class="inf-tabs">
+      <button class="inf-tab active" data-panel="serveis">Serveis</button>
+      <button class="inf-tab" data-panel="proces">Com funciona</button>
+      <button class="inf-tab" data-panel="dades">En xifres</button>
+      <button class="inf-tab" data-panel="valors">Valors</button>
+    </div>
+
+    <!-- SERVEIS -->
+    <div class="panel active" id="panel-serveis">
+      <div class="services-grid">
+        <div class="service-card" style="--accent:#e8c97a">
+          <div class="s-icon" style="background:rgba(232,201,122,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8c97a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M9 21V12h6v9"/></svg>
+          </div>
+          <div class="s-name">Rutes al Sàhara</div>
+          <div class="s-short">Expedicions guiades al desert</div>
+          <div class="s-detail">Rutes personalitzades pel desert del Sàhara amb guies locals experts. Des de circuits d'un dia fins a expedicions de dues setmanes. Camell, 4x4 o a peu.</div>
+          <div class="s-arrow">Fes clic per saber-ne més ↓</div>
+        </div>
+        <div class="service-card" style="--accent:#c45f3a">
+          <div class="s-icon" style="background:rgba(196,95,58,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c45f3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <div class="s-name">Viatges a mida</div>
+          <div class="s-short">Planificació 100% personalitzada</div>
+          <div class="s-detail">Dissenyem el viatge perfecte per a tu: allotjament en campaments de luxe, activitats d'aventura, gastronomia local i experiències culturals úniques.</div>
+          <div class="s-arrow">Fes clic per saber-ne més ↓</div>
+        </div>
+        <div class="service-card" style="--accent:#5a9e75">
+          <div class="s-icon" style="background:rgba(90,158,117,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a9e75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="s-name">Grups i empreses</div>
+          <div class="s-short">Team building i incentius</div>
+          <div class="s-detail">Organitzem experiències úniques per a grups d'empresa: activitats de cohesió, retirs corporatius i viatges d'incentius al desert amb logística completa.</div>
+          <div class="s-arrow">Fes clic per saber-ne més ↓</div>
+        </div>
+        <div class="service-card" style="--accent:#7a6aee">
+          <div class="s-icon" style="background:rgba(122,106,238,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7a6aee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div class="s-name">Cultura i patrimoni</div>
+          <div class="s-short">Art rupestre i pobles berbers</div>
+          <div class="s-detail">Descobreix la riquesa cultural del Sàhara: pintures rupestres del Neolític, oasis ocults, pobles berbers tradicionals i mercats autèntics.</div>
+          <div class="s-arrow">Fes clic per saber-ne més ↓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COM FUNCIONA -->
+    <div class="panel" id="panel-proces">
+      <div class="process-steps">
+        <div class="step active">
+          <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="step-title">Primera consulta gratuïta</div>
+            <div class="step-desc">Parlem amb tu per entendre els teus interessos, pressupost i dates disponibles. Sense compromís ni cost. Per telèfon, videotrucada o en persona.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="step-title">Proposta personalitzada</div>
+            <div class="step-desc">En menys de 48h, rebràs un itinerari complet amb rutes, allotjaments, activitats i pressupost detallat. Ajustem qualsevol detall fins que sigui perfecte.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="step-title">Reserva i confirmació</div>
+            <div class="step-desc">Amb una reserva del 30%, confirmes el viatge. Ens encarreguem de tots els tràmits: vols, visats, assegurances de viatge i logística local.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="step-title">Preparació del viatge</div>
+            <div class="step-desc">Rebràs una guia de preparació completa: equipament recomanat, vacunes, consells de salut i informació cultural. El nostre equip resol qualsevol dubte.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="step-title">L'experiència al Sàhara</div>
+            <div class="step-desc">El teu guia local t'espera a l'aeroport. Durant tot el viatge tens suport 24/7 de l'equip HB Agency. Tu només has de gaudir.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EN XIFRES -->
+    <div class="panel" id="panel-dades">
+      <div class="stats-header">
+        <div class="stat-card">
+          <span class="stat-val" id="cnt-clients">0</span>
+          <span class="stat-lbl">Clients satisfets</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="cnt-rutes">0</span>
+          <span class="stat-lbl">Rutes disponibles</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="cnt-anys">0</span>
+          <span class="stat-lbl">Anys d'experiència</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="cnt-paisos">0</span>
+          <span class="stat-lbl">Destins al Sàhara</span>
+        </div>
+      </div>
+      <div class="chart-area">
+        <canvas id="hbChart"></canvas>
+      </div>
+    </div>
+
+    <!-- VALORS -->
+    <div class="panel" id="panel-valors">
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-title">Autenticitat</div>
+          <div class="value-bar-wrap"><div class="value-bar" style="background:#e8c97a;" data-w="95"></div></div>
+          <div class="value-pct">95% dels clients ho destaquen</div>
+          <div class="value-desc" style="margin-top:0.5rem;">Experiències reals, sense massificació. Treballem amb guies locals i comunitats berbers per garantir un contacte autèntic amb la cultura del desert.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-title">Sostenibilitat</div>
+          <div class="value-bar-wrap"><div class="value-bar" style="background:#5a9e75;" data-w="88"></div></div>
+          <div class="value-pct">88% de turisme responsable</div>
+          <div class="value-desc" style="margin-top:0.5rem;">Compensem la petjada de carboni de cada viatge, usem proveïdors locals i contribuïm a projectes de conservació del desert i les seves comunitats.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-title">Seguretat</div>
+          <div class="value-bar-wrap"><div class="value-bar" style="background:#7a6aee;" data-w="100"></div></div>
+          <div class="value-pct">100% de viatges sense incidents</div>
+          <div class="value-desc" style="margin-top:0.5rem;">Protocols de seguretat rigurosos, seguiment GPS en temps real i suport d'emergència 24/7. La teva tranquil·litat és la nostra prioritat.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-title">Personalització</div>
+          <div class="value-bar-wrap"><div class="value-bar" style="background:#c45f3a;" data-w="91"></div></div>
+          <div class="value-pct">91% de clients repetidors</div>
+          <div class="value-desc" style="margin-top:0.5rem;">Cap viatge és igual. Adaptem cada ruta als teus desitjos, ritme i interessos. Ets tu qui decideix com vols viure el desert.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ======================== -->
+<!-- 05. MAPA               -->
+<!-- ======================== -->
+<section id="mapa">
+  <div class="section-label">05 — Localització</div>
+  <h2 class="section-title">On ens<br>trobaràs</h2>
+  <p class="section-desc">Visita'ns o contacta amb nosaltres. Zoom i navegació completa disponibles.</p>
+
+  <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48099.654149882095!2d1.1536644088684356!3d41.10770298279751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a3fcd5509816a7%3A0xf75ae538524997c8!2sNautalia%20Viajes!5e0!3m2!1ses!2ses!4v1775475881008!5m2!1ses!2ses"
+      width="100%"
+      height="450"
+      style="border:0; display:block;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>HB AGENCY &copy; 2025 — Tots els drets reservats</p>
+</footer>
+
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<script>
+/* ── CAROUSEL ── */
+(function(){
+  const track = document.getElementById('carouselTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+  const counter = document.getElementById('carouselCounter');
+  const slides = track.querySelectorAll('.carousel-slide');
+  const total = slides.length;
+  let current = 0, autoTimer;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Diapositiva ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    track.style.transform = 'translateX(-' + current * 100 + '%)';
+    dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = (current + 1) + ' / ' + total;
+    resetAuto();
+  }
+
+  function resetAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+  });
+
+  resetAuto();
+})();
+
+/* ── INFOGRAFIA NOVA (inf-tab) ── */
+(function(){
+  const tabs = document.querySelectorAll('.inf-tab');
+  const panels = document.querySelectorAll('.panel');
+  let chartDrawn = false;
+  let valorsAnimated = false;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const id = 'panel-' + tab.dataset.panel;
+      document.getElementById(id).classList.add('active');
+      if (tab.dataset.panel === 'dades' && !chartDrawn) { chartDrawn = true; initChart(); animateCounters(); }
+      if (tab.dataset.panel === 'valors' && !valorsAnimated) { valorsAnimated = true; animateValueBars(); }
+    });
+  });
+
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const wasOpen = card.classList.contains('open');
+      document.querySelectorAll('.service-card').forEach(c => c.classList.remove('open'));
+      if (!wasOpen) card.classList.add('open');
+    });
+  });
+
+  document.querySelectorAll('.step').forEach(step => {
+    step.addEventListener('click', () => {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      step.classList.add('active');
+    });
+  });
+
+  function animateCounters() {
+    const targets = [
+      { id: 'cnt-clients', end: 1240, suffix: '+' },
+      { id: 'cnt-rutes',   end: 32,   suffix: ''  },
+      { id: 'cnt-anys',    end: 12,   suffix: ''  },
+      { id: 'cnt-paisos',  end: 6,    suffix: ''  }
+    ];
+    targets.forEach(({ id, end, suffix }) => {
+      const el = document.getElementById(id);
+      let val = 0;
+      const step = end / 40;
+      const timer = setInterval(() => {
+        val = Math.min(val + step, end);
+        el.textContent = Math.round(val) + suffix;
+        if (val >= end) clearInterval(timer);
+      }, 30);
+    });
+  }
+
+  function initChart() {
+    const ctx = document.getElementById('hbChart');
+    if (!ctx) return;
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Marroc', 'Algèria', 'Mauritània', 'Líbia', 'Túnez', 'Egipte'],
+        datasets: [{
+          label: 'Grups realitzats',
+          data: [48, 31, 18, 12, 9, 7],
+          backgroundColor: 'rgba(232,201,122,0.7)',
+          borderColor: '#e8c97a',
+          borderWidth: 1,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#888880', font: { size: 12 } }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.05)' } },
+          y: { ticks: { color: '#888880', font: { size: 12 } }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.05)' } }
+        }
+      }
+    });
+  }
+
+  function animateValueBars() {
+    document.querySelectorAll('.value-bar').forEach(bar => {
+      const w = bar.dataset.w;
+      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = w + '%'; }));
+    });
+  }
+})();
+
+/* ── INFOGRAFIA CLÀSSICA (tab-btn) ── */
+(function(){
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.infographic-panel');
+  let donutAnimated = false;
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'stats') animateBarFills();
+      if (btn.dataset.tab === 'donut') animateDonut();
+    });
+  });
+
+  document.querySelectorAll('.timeline-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  function animateBarFills() {
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      bar.style.width = '0';
+      const pct = bar.dataset.pct;
+      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = pct + '%'; }));
+    });
+  }
+
+  const circumference = 2 * Math.PI * 64;
+  const segments = [
+    { id: 'd1', pct: 0.35, offset: 0 },
+    { id: 'd2', pct: 0.28, offset: 0 },
+    { id: 'd3', pct: 0.22, offset: 0 },
+    { id: 'd4', pct: 0.15, offset: 0 }
+  ];
+  let cum = 0;
+  segments.forEach(s => { s.offset = -cum * circumference; cum += s.pct; });
+
+  function animateDonut() {
+    if (donutAnimated) return;
+    donutAnimated = true;
+    segments.forEach(s => {
+      const el = document.getElementById(s.id);
+      const dashLen = s.pct * circumference;
+      el.style.strokeDasharray = dashLen + ' ' + (circumference - dashLen);
+      el.style.strokeDashoffset = s.offset;
+    });
+  }
+
+  setTimeout(animateBarFills, 300);
+})();
+</script>
+</body>
+</html>
